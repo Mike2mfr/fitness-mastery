@@ -1,0 +1,24 @@
+FITNESS MASTERY - PHONE PACKAGE
+
+EASIEST: ANDROID APP FILE
+   - Copy "Fitness Mastery 1.0.apk" to the phone and open it. Allow installs from this source if Android asks.
+   - It installs next to Bodyweight Mastery (it is a separate app), so your old app keeps working.
+   - The app works offline. Fonts load the first time you are online; before that it uses the phone's fonts.
+
+OR: PUT IT ONLINE (GitHub Pages), same as Bodyweight Mastery
+   - Create a public repository on github.com, for example: fitness-mastery
+   - Upload everything in this folder: index.html, sw.js, manifest.webmanifest, .nojekyll and the icons folder
+   - Settings > Pages > Branch: main, folder: / (root) > Save
+   - After a minute it is live at https://YOUR-NAME.github.io/fitness-mastery/
+   - Android: open that address in Chrome > menu > Add to Home screen
+   - iPhone: open that address in Safari > Share button > Add to Home Screen > Add
+     (it opens full screen with its own icon and works offline after the first visit)
+
+UPDATING
+   - APK: install the new APK over the old one (same signing key, so your data is kept).
+   - Website: upload the new index.html and sw.js. Open the app twice and the new version is in.
+
+YOUR DATA
+   - Progress is saved on the phone only. Before changing phone: Settings (gear icon) > Backup > Copy backup,
+     paste the text somewhere safe, then paste it into Backup on the new phone and tap Restore.
+   - Bodyweight Mastery data does not move over automatically: set your levels again on the Levels tab (2 minutes).
