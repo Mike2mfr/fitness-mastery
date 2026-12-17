@@ -1679,7 +1679,7 @@ function vCare() { const C = S.care, rehab = C.mode === 'rehab', sug = careSugge
   h += rehab ? '<div class="banner warn"><b>' + t('c_warn_t') + '</b>' + t('c_warn') + '</div>' : '';
   h += '</div><div class="sec"><div class="sec-h"><h2>' + t('c_areas') + '</h2><span class="sub">' + (n ? t('n_picked', { n }) : t('pick13')) + '</span></div><div class="row">';
   CARE.forEach(a => { const on = C.areas.includes(a.id), sg = sug.slice(0, 3).includes(a.id);
-    h += '<button class="chip skc' + (on ? ' on' : '') + '" style="--cc:' + (rehab ? 'var(--warn)' : 'var(--good)') + '" data-act="c-area" data-id="' + a.id + '" aria-pressed="' + on + '"><i></i>' + esc(tr(a.name)) + (sg ? ' <span class="num">' + t('suggested') + '</span>' : '') + '</button>'; });
+    h += '<button class="chip skc' + (on ? ' on' : '') + '" style="--cc:' + (rehab ? 'var(--warn)' : 'var(--good)') + '" data-act="c-area" data-id="' + a.id + '" aria-pressed="' + on + '"><i></i>' + esc(tr(a.name)) + '</button>'; });
   h += '</div>';
   if (sug.length) h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="c-sugg">' + t('c_sugg') + '</button></div>';
   if (n) { h += '<div class="picked">'; C.areas.forEach(id => { const a = careById[id], lc = lastCare(id), st = C.st[id] || 'calm';
