@@ -1718,7 +1718,7 @@ const seg = (act, cur, opts) => '<div class="seg" role="radiogroup">' + opts.map
 const modeOpts = () => [['bw', t('m_bw')], ['wt', t('m_wt')], ['both', t('m_both')]];
 const goalOpts = () => [['strength', t('g_strength')], ['muscle', t('g_muscle')], ['both', t('g_both')]];
 
-function vSetup() { let h = '<div class="banner acc setup"><b>' + t('setup_t') + '</b><p>' + t('setup_p') + '</p>';
+function vSetup() { let h = '<div class="banner acc setup"><b>' + t('setup_t') + '</b>';
   h += '<div class="eyebrow">' + t('lbl_lang') + '</div><div class="row">' + LANGS.map(l => '<button class="chip' + (LG === l[0] ? ' on' : '') + '" data-act="lang" data-v="' + l[0] + '">' + l[1] + '</button>').join('') + '</div>';
   h += '<div class="eyebrow">' + t('lbl_mode') + '</div>' + seg('mode', S.mode, modeOpts());
   h += '<div class="eyebrow">' + t('lbl_eq') + '</div><div class="row">' + Object.keys(PRESETS).map(p => '<button class="chip' + (presetName() === p ? ' on' : '') + '" data-act="preset" data-v="' + p + '">' + t('pre_' + p) + '</button>').join('') + '</div>';
@@ -1740,7 +1740,7 @@ function vToday() { if (S.cur) return vWorkout();
   if (S.mode !== 'wt' && SKILLS.some(missing)) h += '<p class="mut small">' + t('greyed') + '</p>';
   h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="suggest">' + t('suggest') + '</button>' + (n ? '<button class="btn sm ghost" data-act="clear">' + t('clear') + '</button>' : '') + '</div></div>';
   h += '<div class="sec"><div class="sec-h"><h2>' + t('q_time') + '</h2></div><div class="row">' + [30, 45, 60, 90, 120].map(m => '<button class="chip' + (S.min === m ? ' on' : '') + '" data-act="min" data-m="' + m + '">' + t('u_min', { n: m }) + '</button>').join('') + '</div></div>';
-  h += '<div class="sec"><button class="btn pri big" data-act="build"' + (n ? '' : ' disabled') + '>' + t('build') + '</button><p class="lede" style="margin-top:10px">' + (n ? t('order_note') : t('pick_note')) + '</p></div>';
+  h += '<div class="sec"><button class="btn pri big" data-act="build"' + (n ? '' : ' disabled') + '>' + t('build') + '</button></div>';
   return h; }
 
 function vWorkout() { const W = S.cur; let tot = 0, dn = 0; W.blocks.forEach(b => b.items.forEach(it => { tot++; if (it.done) dn++; }));
@@ -1778,11 +1778,11 @@ function vWorkout() { const W = S.cur; let tot = 0, dn = 0; W.blocks.forEach(b =
 function liftPreview(lf, L) { const av = lf.main.filter(o => has(o[1])); const m = av[0]; if (!m) return ''; const sc = LIFT_MAIN[S.goal][L - 1];
   return '<ul class="drills"><li>' + esc(tr(m[0])) + ' <span class="mut num">' + doseText(tuned({ k: 'r', sets: sc[0], n: sc[1] }, tun(lf.id), false)) + '</span></li></ul>' + (sc[3] ? '<p class="note small">' + esc(tr(METHODS[sc[3]])) + '</p>' : ''); }
 function vLevels() { let h = head(t('sub_levels'));
-  h += '<div class="sec"><div class="sec-h"><h2>' + t('lv_h') + '</h2></div><p class="lede">' + t('lv_p') + '</p><div style="margin-top:10px">' + seg('mode', S.mode, modeOpts()) + '</div></div>';
+  h += '<div class="sec"><div class="sec-h"><h2>' + t('lv_h') + '</h2></div><div style="margin-top:10px">' + seg('mode', S.mode, modeOpts()) + '</div></div>';
   const groups = S.mode === 'both' ? [['grp_bw', SKILLS], ['grp_wt', LIFTS]] : S.mode === 'bw' ? [[null, SKILLS]] : [[null, LIFTS]];
   groups.forEach(([g, list]) => { if (g) h += '<div class="grp big">' + t(g) + '</div>'; h += '<div class="list" style="margin-top:10px">';
     list.forEach(sk => { const L = lvl(sk.id), open = S.open['s-' + sk.id], tt = tun(sk.id), n = sessionsOf(sk.id);
-      h += '<div class="card"><button class="card-h" style="--cc:' + CATS[sk.cat].c + '" data-act="sopen" data-id="' + sk.id + '" aria-expanded="' + !!open + '"><span><b>' + esc(tr(sk.name)) + '</b><span class="sub">' + esc(tr(CATS[sk.cat].n)) + ' · ' + t(n === 1 ? 'n_sess1' : 'n_sess', { n }) + ' · ' + agoText(lastTrained(sk.id)) + '</span></span><span class="lv">L' + L + ' · ' + esc(tr(sk.levels[L - 1].n)) + '</span></button>';
+      h += '<div class="card"><button class="card-h" style="--cc:' + CATS[sk.cat].c + '" data-act="sopen" data-id="' + sk.id + '" aria-expanded="' + !!open + '"><span><b>' + esc(tr(sk.name)) + '</b><span class="sub">' + esc(tr(CATS[sk.cat].n)) + (n ? ' · ' + t(n === 1 ? 'n_sess1' : 'n_sess', { n }) + ' · ' + agoText(lastTrained(sk.id)) : '') + '</span></span><span class="lv">L' + L + ' · ' + esc(tr(sk.levels[L - 1].n)) + '</span></button>';
       if (open) { h += '<div class="card-b"><p>' + esc(tr(sk.blurb)) + '</p><p class="mut small">' + t('how_often', { x: tr(sk.freq) }) + '</p>' + (tt >= 2 ? '<div class="banner good"><b>' + t('easy_t', { n: L }) + '</b>' + t('easy_p') + '</div>' : '') + '<div class="ladder">';
         sk.levels.forEach((lv, i) => { const cur = i + 1 === L;
           h += '<div class="rung' + (cur ? ' cur' : i + 1 < L ? ' past' : '') + '"><div class="n">' + (i + 1) + '</div><div><h4>' + esc(tr(lv.n)) + (cur ? ' <span class="tag">' + t('you_here') + '</span>' : '') + '</h4><dl><div><dt>' + t('start_if') + '</dt><dd>' + esc(tr(lv.here)) + '</dd></div><div><dt>' + t('move_up') + '</dt><dd>' + esc(tr(lv.test)) + '</dd></div></dl>';
@@ -1812,12 +1812,12 @@ function buildCare() { const C = S.care, rehab = C.mode === 'rehab', ids = C.are
 const careMin = () => Math.max(1, Math.round(buildCare().reduce((x, b) => x + b.items.reduce((y, it) => y + estSec(it.d, it.rest), 0), 0) / 60));
 function vCare() { const C = S.care, rehab = C.mode === 'rehab', sug = careSuggest(), n = C.areas.length; let h = head(t('sub_care'));
   h += '<div class="sec"><div class="sec-h"><h2>' + t('c_what') + '</h2></div>' + seg('c-mode', rehab ? 'rehab' : 'pre', [['pre', t('c_pre')], ['rehab', t('c_reh')]]);
-  h += rehab ? '<div class="banner warn"><b>' + t('c_warn_t') + '</b>' + t('c_warn') + '</div>' : '<p class="lede" style="margin-top:10px">' + t('c_pre_p') + '</p>';
+  h += rehab ? '<div class="banner warn"><b>' + t('c_warn_t') + '</b>' + t('c_warn') + '</div>' : '';
   h += '</div><div class="sec"><div class="sec-h"><h2>' + t('c_areas') + '</h2><span class="sub">' + (n ? t('n_picked', { n }) : t('pick13')) + '</span></div><div class="row">';
   CARE.forEach(a => { const on = C.areas.includes(a.id), sg = sug.slice(0, 3).includes(a.id);
     h += '<button class="chip skc' + (on ? ' on' : '') + '" style="--cc:' + (rehab ? 'var(--warn)' : 'var(--good)') + '" data-act="c-area" data-id="' + a.id + '" aria-pressed="' + on + '"><i></i>' + esc(tr(a.name)) + (sg ? ' <span class="num">' + t('suggested') + '</span>' : '') + '</button>'; });
   h += '</div>';
-  if (sug.length) h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="c-sugg">' + t('c_sugg') + '</button><span class="mut small">' + t('c_sugg_p') + '</span></div>';
+  if (sug.length) h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="c-sugg">' + t('c_sugg') + '</button></div>';
   if (n) { h += '<div class="picked">'; C.areas.forEach(id => { const a = careById[id], lc = lastCare(id), st = C.st[id] || 'calm';
       h += '<div><b>' + esc(tr(a.name)) + '</b><span class="mut">' + esc(tr(a.for)) + (lc ? ' · ' + esc(t('c_last', { x: agoText(lc.d) })) + (lc.p ? ', ' + esc(t('pain_x', { x: PAIN.find(p => p[0] === lc.p)[1] })) : '') : '') + '</span>';
       if (rehab) { h += '<div class="row" style="margin-top:6px"><button class="chip sm' + (st === 'calm' ? ' on' : '') + '" data-act="c-stage" data-id="' + id + '" data-s="calm">' + t('c_st1') + '</button><button class="chip sm' + (st === 'build' ? ' on' : '') + '" data-act="c-stage" data-id="' + id + '" data-s="build">' + t('c_st2') + '</button></div>';
@@ -1838,8 +1838,8 @@ function blockHtml(b) { const k = b[0];
   if (k === 'method') return '<div class="method"><div class="mh"><b>' + esc(tr(b[1])) + '</b><span class="ev ' + (b[3] === 'Research' ? 'r' : 'c') + '">' + esc(tr(b[3])) + '</span></div><p>' + esc(tr(b[2])) + '</p></div>';
   return ''; }
 function vRoad() { let h = head(t('sub_road'));
-  h += '<div class="sec"><div class="sec-h"><h2>' + t('rm_h') + '</h2></div><p class="lede">' + t('rm_p') + '</p></div><div class="sec list">';
-  ROADMAP.forEach((s, i) => { const open = S.open['r-' + s.id] !== undefined ? S.open['r-' + s.id] : i === 0;
+  h += '<div class="sec"><div class="sec-h"><h2>' + t('rm_h') + '</h2></div></div><div class="sec list">';
+  ROADMAP.forEach((s, i) => { const open = S.open['r-' + s.id] !== undefined ? S.open['r-' + s.id] : false;
     h += '<details class="fold rm"' + (open ? ' open' : '') + ' data-rid="' + s.id + '"><summary><span class="num rn">' + String(i + 1).padStart(2, '0') + '</span>' + esc(tr(s.h)) + '</summary><div class="in prose">' + s.blocks.map(blockHtml).join('') + '</div></details>'; });
   return h + '</div>'; }
 
@@ -1860,8 +1860,8 @@ function vLog() { const td = today(), days = new Set(S.log.map(l => l.d)); let s
 /* ───────── settings & guide ───────── */
 function vSet() { let h = head(t('sub_set'));
   h += '<div class="sec"><div class="sec-h"><h2>' + t('lbl_lang') + '</h2></div><div class="row">' + LANGS.map(l => '<button class="chip' + (LG === l[0] ? ' on' : '') + '" data-act="lang" data-v="' + l[0] + '">' + l[1] + '</button>').join('') + '</div></div>';
-  h += '<div class="sec"><div class="sec-h"><h2>' + t('lbl_mode') + '</h2></div>' + seg('mode', S.mode, modeOpts()) + '<div class="row" style="margin-top:10px"><span class="lbl">' + t('lbl_goal') + '</span>' + goalOpts().map(g => '<button class="chip sm' + (S.goal === g[0] ? ' on' : '') + '" data-act="goal" data-v="' + g[0] + '">' + esc(g[1]) + '</button>').join('') + '</div><p class="mut small" style="margin-top:8px">' + t('goal_p') + '</p></div>';
-  h += '<div class="sec" id="eq"><div class="sec-h"><h2>' + t('lbl_eq') + '</h2><span class="sub">' + t('pre_' + presetName()) + '</span></div><div class="row">' + Object.keys(PRESETS).map(p => '<button class="chip sm' + (presetName() === p ? ' on' : '') + '" data-act="preset" data-v="' + p + '">' + t('pre_' + p) + '</button>').join('') + '</div><div class="eqgrid">' + EQ_KEYS.map(k => '<button class="eqi' + (S.eq[k] ? ' on' : '') + '" data-act="eq" data-k="' + k + '" aria-pressed="' + !!S.eq[k] + '"><span class="box">✓</span>' + t('eq_' + k) + '</button>').join('') + '</div><p class="mut small" style="margin-top:8px">' + t('eq_p') + '</p></div>';
+  h += '<div class="sec"><div class="sec-h"><h2>' + t('lbl_mode') + '</h2></div>' + seg('mode', S.mode, modeOpts()) + '<div class="row" style="margin-top:10px"><span class="lbl">' + t('lbl_goal') + '</span>' + goalOpts().map(g => '<button class="chip sm' + (S.goal === g[0] ? ' on' : '') + '" data-act="goal" data-v="' + g[0] + '">' + esc(g[1]) + '</button>').join('') + '</div></div>';
+  h += '<div class="sec" id="eq"><div class="sec-h"><h2>' + t('lbl_eq') + '</h2><span class="sub">' + t('pre_' + presetName()) + '</span></div><div class="row">' + Object.keys(PRESETS).map(p => '<button class="chip sm' + (presetName() === p ? ' on' : '') + '" data-act="preset" data-v="' + p + '">' + t('pre_' + p) + '</button>').join('') + '</div><div class="eqgrid">' + EQ_KEYS.map(k => '<button class="eqi' + (S.eq[k] ? ' on' : '') + '" data-act="eq" data-k="' + k + '" aria-pressed="' + !!S.eq[k] + '"><span class="box">✓</span>' + t('eq_' + k) + '</button>').join('') + '</div></div>';
   h += '<div class="sec"><div class="sw"><span>' + t('deload') + ' <span class="mut">' + t('deload_p') + '</span></span><button class="chip sm' + (S.deload ? ' on' : '') + '" data-act="deload">' + t(S.deload ? 'on' : 'off') + '</button></div><div class="sw"><span>' + t('beeps') + '</span><button class="chip sm' + (S.sound ? ' on' : '') + '" data-act="sound">' + t(S.sound ? 'on' : 'off') + '</button></div></div>';
   h += '<div class="sec list">';
   h += '<details class="fold"><summary>' + t('how_h') + '</summary><div class="in prose"><ol><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' + t('how3') + '</li><li>' + t('how4') + '</li><li>' + t('how5') + '</li></ol></div></details>';
