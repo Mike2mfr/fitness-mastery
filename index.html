@@ -1711,7 +1711,7 @@ function vLog() { const td = today(), days = new Set(S.log.map(l => l.d)); let s
 Object.assign(UI, {
   tab_nut: 'Nutrition', sub_nut: 'Nutrition · fasting · plan',
   nu_you: 'You', nu_m: 'Male', nu_f: 'Female', nu_age: 'Age', nu_kg: 'Weight (kg)', nu_cm: 'Height (cm)', nu_days: 'Training days a week',
-  nu_goal: 'Goal', nu_g_fat: 'Lose fat', nu_g_muscle: 'Build muscle', nu_g_recomp: 'Recomp', nu_g_perf: 'Perform',
+  nu_goal: 'Goal', nu_g_fat: 'Lose fat', nu_g_muscle: 'Build muscle', nu_g_recomp: 'Tone up', nu_g_perf: 'Perform',
   nu_gd_fat: 'Lose 0.5–1% of your body weight a week and keep your strength.',
   nu_gd_muscle: 'Gain 0.25–0.5% a week, mostly muscle.',
   nu_gd_recomp: 'Stay at about the same weight: lose fat and build muscle slowly.',
@@ -1746,7 +1746,7 @@ Object.assign(UI, {
   nu_muscle6: 'After 3–4 months, spend 4–6 weeks at maintenance.',
   nu_recomp1: 'Eat about {k} kcal a day and {p} g of protein. Keep it steady.',
   nu_recomp2: 'Once a month, check your waist, photos and lifts, not just the scale.',
-  nu_recomp3: 'Progress every lift and skill: recomp needs a reason to build.',
+  nu_recomp3: 'Progress every lift and skill: your body needs a reason to build.',
   nu_recomp4: 'Works best for beginners, people returning to training, or higher body fat.',
   nu_recomp5: 'Stuck for 6 weeks? Pick a clear phase: lose fat or build muscle.',
   nu_perf1: 'Eat about {k} kcal a day and {p} g of protein, and hold your weight steady.',
@@ -1817,6 +1817,7 @@ Object.assign(TR.fr,{"536624b7": "Nutrition", "619f0936": "Nutrition · jeûne �
 
 Object.assign(TR.fr,{"4bd80380": "Utilise l’onglet Prévention quelques fois par semaine, et l’onglet Nutrition pour soutenir ton objectif.", "46e13337": "Les niveaux, les séances et les plans de nutrition sont originaux. Ils ont été inspirés par les coachs, auteurs et chercheurs ci-dessous."});Object.assign(TR.zh,{"4bd80380": "每周使用几次“预防”页，并用“营养”页支持你的目标。", "46e13337": "等级、训练和营养计划均为原创，受到以下教练、作者和研究者的启发。"});
 Object.assign(TR.fr,{"e1b21050": "Rééducation · reprise après une gêne", "83421aae": "Pour les petites gênes, pas les blessures."});Object.assign(TR.zh,{"e1b21050": "康复 · 从小伤痛中恢复", "83421aae": "适用于小伤痛，而非真正的损伤。"});
+Object.assign(TR.fr,{"b227b5c6": "Se tonifier", "fb864734": "Progresse sur chaque mouvement et figure : ton corps a besoin d’une raison de construire."});Object.assign(TR.zh,{"b227b5c6": "塑形", "fb864734": "每个动作和技巧都要进步：身体需要增肌的理由。"});
 /* ───────── settings & guide ───────── */
 function vSet() { let h = head(t('sub_set'));
   h += '<div class="sec"><div class="sec-h"><h2>' + t('lbl_lang') + '</h2></div><div class="row">' + LANGS.map(l => '<button class="chip' + (LG === l[0] ? ' on' : '') + '" data-act="lang" data-v="' + l[0] + '">' + l[1] + '</button>').join('') + '</div></div>';
