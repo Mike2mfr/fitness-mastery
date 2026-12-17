@@ -240,7 +240,7 @@ td.num,th.num{padding-left:12px;white-space:nowrap}
 .ev.c{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
 .prose p{margin:0}
 .tab{font-size:10.5px;letter-spacing:.04em}
-.tabs-in{grid-template-columns:repeat(6,1fr)}.tab{font-size:9.5px;letter-spacing:.02em;padding-left:1px;padding-right:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs-in{grid-template-columns:repeat(5,1fr)}.tab{font-size:10px;letter-spacing:.03em;padding-left:1px;padding-right:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.nf label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mut)}
 .nf input{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:var(--f-num);font-size:16px;color:var(--fg)}
 .tiles.t4{grid-template-columns:repeat(4,1fr)}.t4 .tile{padding:9px 8px}.t4 .tile b{font-size:20px}.t4 .tile b small{font-size:12px;margin-left:1px}.t4 .tile span{font-size:10px}
@@ -253,7 +253,7 @@ td.num,th.num{padding-left:12px;white-space:nowrap}
 <div class="wrap"><main id="view"></main></div>
 <div id="dock" class="dock"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<nav class="tabs" aria-label="Sections"><div class="tabs-in"><button class="tab" data-tab="today">Today</button><button class="tab" data-tab="levels">Levels</button><button class="tab" data-tab="care">Prehab</button><button class="tab" data-tab="nut">Nutrition</button><button class="tab" data-tab="road">Roadmap</button><button class="tab" data-tab="log">Log</button></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="tabs-in"><button class="tab" data-tab="today">Today</button><button class="tab" data-tab="levels">Levels</button><button class="tab" data-tab="care">Prehab</button><button class="tab" data-tab="nut">Nutrition</button><button class="tab" data-tab="log">Log</button></div></nav>
 <script>
 /* Bodyweight Mastery: skills, levels and exercises.
    Exercise row: [role, day, name, dose, restSec, cue, swap, needs]
@@ -1299,151 +1299,6 @@ const METHODS = {
 };
 const LIFT_RAMP = 'Ramp-up sets: empty bar or light ×8, ~50% ×5, ~70% ×3, ~85% ×1, then your work sets.';
 
-/* The world-class roadmap. Blocks: p (paragraph), ul (list), ol (numbered), table, method (title + text + evidence tag). */
-const ROADMAP = [
-{ id: 'first', h: 'Read this first', blocks: [
-  ['p', 'There are no secret exercises. The best calisthenics athletes and lifters use the same building blocks you already know. What separates them is how they use them: motor-learning methods most people never hear about, tendon-specific loading, strict technical standards, smart autoregulation and years of patient, consistent volume.'],
-  ['p', 'Everything in this roadmap is real and used at the top level. Most of it is backed by sports science; where something is coaching tradition rather than research, it is marked. It is underused, not hidden.'],
-  ['p', 'The roadmap runs over three years. Strength and skill can grow faster, but tendons, ligaments and joint cartilage adapt over months and years. Respecting that timeline is what lets you keep training hard into your 40s and beyond.'] ] },
-
-{ id: 'expert', h: 'What world-class means here', blocks: [
-  ['ul', [
-    '**Athlete**: elite static and dynamic skills, strong numbers on the main lifts, linked into clean combinations, sustained without injury.',
-    '**Technician**: you can see a fault in a 2-second clip and know the cause, the fix and the right progression.',
-    '**Coach**: you can take someone else from their starting point to their goal, safely, and you hold a recognised qualification.',
-    '**Voice**: people seek out your programs and your opinion because your results and your students prove the method.'] ] ] },
-
-{ id: 'ladder', h: 'The milestone ladder', blocks: [
-  ['p', 'Targets assume clean, competition-standard form: locked elbows, no hip pike, full range of motion. Lifting standards are multiples of bodyweight for men; women can expect roughly 70–80% of these upper-body numbers and 80–90% of the lower-body ones.'],
-  ['table', ['Skill', 'Solid', 'Advanced', 'Expert', 'World-class'], [
-    ['Freestanding handstand', '30 s', '60 s + shape changes', '2 min, press entries', 'Effortless on any surface'],
-    ['One-arm handstand', 'Fingertip assist', '5–10 s', '15–30 s each side', '30 s+ each side, shape changes'],
-    ['Press to handstand', 'Straddle from a box', 'Straddle from the floor', 'Pike press', 'Stalder press, press combinations'],
-    ['Handstand push-up', '5 wall reps', '5 freestanding', 'Deficit freestanding', '90° push-up'],
-    ['Planche', 'Tuck 15 s', 'Advanced tuck 15 s', 'Straddle 8 s', 'Full planche, planche push-ups'],
-    ['Front lever', 'Tuck 30 s', 'Advanced tuck 15 s', 'Full 10 s', 'Front lever pull-ups, touch'],
-    ['One-arm pull-up', 'Archer ×5', '1 strict each arm', '3 each arm', 'Weighted, or to a front lever'],
-    ['Back lever / manna', 'Tuck back lever', 'Full back lever 10 s', 'V-sit 10 s', 'Manna progressions'],
-    ['Human flag', 'Tuck flag', 'Straddle flag', 'Full flag 10 s', 'Flag raises, flag pull-ups'],
-    ['Pistol squat', 'Assisted', '5 each leg', 'Weighted pistol', 'Dragon pistol, shrimp squat'] ] ],
-  ['table', ['Lift (× bodyweight)', 'Solid', 'Advanced', 'Expert', 'World-class'], [
-    ['Squat ×5', '1.25', '1.5', '1.75', '2.0+'],
-    ['Deadlift ×5', '1.5', '1.75', '2.0', '2.5 single'],
-    ['Bench press ×5', '1.0', '1.25', '1.5 ×3', '1.75 single'],
-    ['Overhead press ×5', '0.65', '0.75', '0.9 ×3', '1.0 single'],
-    ['Weighted pull-up ×5', '+15%', '+35%', '+50% ×3', '+75% single'],
-    ['Barbell row ×8', '0.75', '1.0', '1.2 ×5', 'Front lever rows ×5'] ] ] ] },
-
-{ id: 'phases', h: 'The three phases', blocks: [
-  ['h3', 'Phase 1: rebuild the foundation (months 1–6)'],
-  ['p', 'Goal: remove the limiters before they cap everything else. For most people that is shoulder flexion, wrist capacity, hip mobility and straight-arm pushing strength.'],
-  ['ul', [
-    'Daily shoulder and hip mobility (10–15 min): loaded German hangs, wall slides, PVC dislocates with a narrowing grip, pancake and pike with contract-relax.',
-    'Wrist and elbow conditioning every session, plus a short tendon session (see the methods below).',
-    'Handstand practice 5–6 times a week, 20–30 min, at the start of the session.',
-    'Weights: master the squat, hinge, press and row with linear progression. Add weight every session until it stalls, then move to weekly progression.',
-    'Keep your strong qualities at maintenance: one hard session a week holds them for months.'] ],
-  ['h3', 'Phase 2: build elite qualities (months 7–18)'],
-  ['p', 'Goal: turn raw strength into elite holds and big numbers, and begin linking skills.'],
-  ['ul', [
-    'Rotate 6–8 week specialisation blocks: one lead skill or lift trains at high frequency, two others sit at maintenance.',
-    'A good rotation: one-arm handstand and press, then planche, then front lever and flag, then a strength block on the main lifts.',
-    'Weights move to top sets with back-off sets, and the advanced methods (clusters, myo-reps, lengthened partials) on one lift at a time.',
-    'Film the key sets of every session and review them the same day.'] ],
-  ['h3', 'Phase 3: mastery and combinations (months 19–36)'],
-  ['p', 'Goal: skills become fluid, linkable and repeatable under fatigue, and you start coaching.'],
-  ['ul', [
-    'Train transitions, not just holds: lever to back lever, planche to handstand, handstand to bridge.',
-    'Build 30–60 s freestyle sets and perform them: local events, filmed sets, demonstrations.',
-    'Run a strength peak once a year: 8–10 weeks building to a test day for the main lifts.',
-    'Coach a handful of people and write down what each one teaches you.'] ] ] },
-
-{ id: 'weeks', h: 'Weekly templates', blocks: [
-  ['p', 'Every hard session opens with skill work while you are fresh and closes with 10–15 min of mobility. Deload every 4th or 5th week: about 40% less volume, same skill practice.'],
-  ['table', ['Day', 'Bodyweight', 'Weights', 'Both'], [
-    ['Mon', 'Straight-arm push: planche, handstand, wrists', 'Lower: squat heavy, hinge light', 'Handstand + planche, then squat'],
-    ['Tue', 'Pull + legs: one-arm pull-up, front lever, pistol', 'Upper: bench heavy, row, vertical pull', 'Front lever + one-arm pull, then bench'],
-    ['Wed', 'Lead skill block + dynamic work', 'Rest or mobility', 'Lead skill + mobility'],
-    ['Thu', 'Bent-arm push: dips, handstand push-ups, core', 'Lower: deadlift heavy, single leg', 'Press + handstand push-ups, then deadlift'],
-    ['Fri', 'Straight-arm pull: back lever, flag, lever work', 'Upper: overhead press, pull-ups, arms', 'Back lever + flag, then overhead press'],
-    ['Sat', 'Movement day: flow, play, long handstand practice', 'Optional: arms, delts, conditioning', 'Movement day'],
-    ['Sun', 'Rest', 'Rest', 'Rest'] ] ] ] },
-
-{ id: 'methods', h: 'Underused methods the best rely on', blocks: [
-  ['method', 'Tendon-first loading', 'Research by tendon physiologist Keith Baar suggests connective tissue responds to short bouts of loading (about 5–10 minutes), then needs several hours before it responds again. Taking about 15 g of gelatin or collagen with vitamin C 30–60 minutes before may help. Use it as a separate 6–10 minute block of isometric holds (planche lean, straight-arm support, wrist loading), ideally 6 hours away from your main session.', 'Research'],
-  ['method', 'Isometrics at the sticking point', 'Hold the exact angle where you fail, such as 90° in a one-arm pull-up or the bottom of a press, for 5–10 s near-maximal efforts. Isometric strength transfers best near the trained angle, and in calisthenics and lifting the weak point is predictable.', 'Research'],
-  ['method', 'Overcoming isometrics', 'Push or pull as hard as you can against something that cannot move: a bar pinned in a rack, a strap, a doorframe. 3–5 maximal efforts of 3–6 s recruit more muscle than most lifters can reach with a weight, with almost no fatigue or joint wear.', 'Research'],
-  ['method', 'Lengthened partials', 'Recent studies show that partial reps in the stretched half of the movement can build as much or more muscle than full reps. Use them at the end of a set, after full-range failure, on curls, presses, squats and pulldowns.', 'Research'],
-  ['method', 'Myo-reps and rest-pause', 'Borge Fagerli\'s myo-reps: one set to near failure, then mini-sets of 3–5 reps with 15 s rest. You get the effective, hard reps of 3–4 sets in a fraction of the time.', 'Research'],
-  ['method', 'Cluster sets', 'Split a heavy set into pairs or singles with 15–30 s rest between them. More reps at a heavy weight with better bar speed and form. A favourite of weightlifting coaches.', 'Research'],
-  ['method', 'Accentuated eccentrics', 'Lower slowly or with extra load (a partner, a band, a weight release). Eccentric strength is about 20–40% higher than concentric, so normal training under-loads it. Powerful, and hard on tendons, so only for experienced lifters.', 'Research'],
-  ['method', 'Autoregulation with RPE and RIR', 'Rate each set by reps in reserve. Hard days stop at RPE 8–9; on days when warm-ups feel heavy, cut volume. Mike Tuchscherer popularised this in powerlifting; it beats fixed percentages when life, sleep and stress vary.', 'Research'],
-  ['method', 'Velocity-based training', 'Bar speed tells you how fresh you are. When the speed of your working sets drops about 20% below your first set, stop. A phone app filming from the side is enough to start.', 'Research'],
-  ['method', 'Differential learning', 'Wolfgang Schöllhorn\'s approach: instead of repeating one perfect movement, deliberately vary it (wider, narrower, faster, slower, different hand positions). The variation helps the nervous system find a stable solution faster, especially for complex dynamic skills.', 'Research'],
-  ['method', 'External focus of attention', 'Gabriele Wulf\'s research shows better performance when you focus on an effect outside the body ("push the floor away", "bend the bar") instead of body parts ("lock your elbows"). Choose one external cue per skill and use only that during a set.', 'Research'],
-  ['method', 'Motor imagery', 'Vivid mental rehearsal in the first person, at real speed, with the feeling of the movement, improves skill learning and even strength. Five minutes before bed adds practice with zero joint load.', 'Research'],
-  ['method', 'Post-activation potentiation and contrast', 'A heavy, short set (a weighted dip triple, a heavy squat double) 3–5 minutes before an explosive or skill effort can raise power output for a few minutes. French contrast chains a heavy lift, a jump, a light loaded jump and an assisted jump.', 'Research'],
-  ['method', 'Blood-flow restriction', 'Light loads (20–30% of max) with a cuff high on the arm or leg build muscle and strength with little joint stress. Useful around injuries and on extra arm days. Use proper cuffs and moderate pressure.', 'Research'],
-  ['method', 'Finger-pressure balance', 'Circus hand balancers balance mostly through the fingers and the heel of the hand, not the shoulders. Drill finger-only corrections: let yourself fall slightly toward the fingers and save it with pressure alone.', 'Coaching tradition'],
-  ['method', 'Shape fluency before one-arm work', 'Top one-arm handstand coaches have students spend months on shape changes (tuck, straddle, flag, diamond) in a two-arm handstand before chasing long one-arm holds.', 'Coaching tradition'],
-  ['method', 'Grease the groove, selectively', 'Pavel Tsatsouline\'s term: frequent, easy, non-fatiguing practice through the day. Perfect for low-stress skills (handstand kick-ups, pistols, pull-ups at 50% effort). Avoid it for planche and heavy straight-arm work, which need recovery.', 'Coaching tradition'],
-  ['method', 'Minimum effective dose for maintenance', 'Strength and muscle can be held for months with about one third of the volume that built them, as long as intensity stays high. That is what makes specialisation blocks possible.', 'Research'],
-  ['method', 'Transfer thinking', 'Anatoliy Bondarchuk classified exercises by how directly they transfer to the competition movement. Ask the same of every exercise: does it build the exact position, speed or angle the skill needs? Keep what transfers, cut what only tires you.', 'Coaching tradition'],
-  ['method', 'Strength through length', 'Loaded stretching (Jefferson curls, deep split squats, weighted pancake, loaded German hangs) builds strength at end range, where injuries happen. This is the core of the "knees over toes" approach and of gymnastics flexibility work.', 'Research'] ] },
-
-{ id: 'schools', h: 'Methods from the great schools', blocks: [
-  ['ul', [
-    '**Gymnastics** (Christopher Sommer): patience with connective tissue. Straight-arm strength is built over years with support holds, leans and slow progressions, never rushed.',
-    '**Circus and Chinese acrobatic schools**: daily handstand volume, short and frequent, with relentless attention to line and finger balance.',
-    '**Soviet sports science** (Zatsiorsky, Verkhoshansky): planned variation in intensity, the conjugate idea of training several qualities at once, and depth jumps as a shock method for power.',
-    '**Westside Barbell** (Louie Simmons): rotate the heavy exercise every week or two to keep setting records without stalling, and build weak points with accessories.',
-    '**Sheiko and the Russian powerlifting tradition**: high frequency at moderate weights (70–85%) with perfect technique, rarely to failure.',
-    '**Bodybuilding science** (Schoenfeld, Israetel, Helms): enough hard sets per muscle per week (about 10–20), close to failure, in the stretched position, with steady progression.',
-    '**Climbing**: maximal hangs on small edges for 7–10 s build finger and tendon strength that transfers to every grip.'] ] ] },
-
-{ id: 'resources', h: 'Resources worth your time', blocks: [
-  ['p', 'Few people read the original sources. These are the ones that separate experts from enthusiasts.'],
-  ['ul', [
-    '**Overcoming Gravity**, Steven Low: the most complete reference on bodyweight strength programming.',
-    '**Building the Gymnastic Body**, Christopher Sommer: gymnastics conditioning for adults.',
-    '**Science and Practice of Strength Training**, Vladimir Zatsiorsky and William Kraemer: the theory behind every good program.',
-    '**Supertraining**, Yuri Verkhoshansky and Mel Siff: dense, deep, the reference for advanced coaches.',
-    '**Transfer of Training in Sports**, Anatoliy Bondarchuk: how exercises carry over to performance.',
-    '**The Muscle and Strength Pyramids**, Eric Helms: evidence-based priorities for training and nutrition.',
-    '**Science and Development of Muscle Hypertrophy**, Brad Schoenfeld: the research on building muscle.',
-    '**Scientific Principles of Hypertrophy Training**, Mike Israetel and colleagues: volume landmarks and mesocycles.',
-    '**Attention and Motor Skill Learning**, Gabriele Wulf: why the right cue changes everything.',
-    '**Power to the People**, Pavel Tsatsouline: strength as a skill, and greasing the groove.',
-    'Research by Keith Baar on tendons and collagen, and by Wolfgang Schöllhorn on differential learning.',
-    'Coaches whose work shapes the bodyweight side of this app: Yuval Ayalon, Mikael Kristiansen, Paul Twyman, Sondre Berg, Ido Portal, Dylan Werner, Tom Merrick, Ben Patrick.'] ] ] },
-
-{ id: 'recovery', h: 'Recovery and fuel', blocks: [
-  ['ul', [
-    '**Sleep** 7–9 hours. It is the most powerful recovery tool there is, and the first thing to protect.',
-    '**Protein** about 1.6–2.2 g per kg of bodyweight per day, spread over 3–5 meals.',
-    '**Creatine monohydrate** 3–5 g a day. The best-researched supplement for strength and power.',
-    '**Collagen or gelatin with vitamin C** before tendon sessions, as described in the methods.',
-    '**Deload** every 4th or 5th week, and take a full rest week after a strength peak.',
-    '**Track** morning resting heart rate or heart-rate variability. A clear drop in readiness is the day to train lighter.'] ],
-  ['p', 'This is general guidance, not medical advice. See a doctor or physiotherapist for pain that does not settle.'] ] },
-
-{ id: 'coach', h: 'The expert and coach track', blocks: [
-  ['ol', [
-    'Film every key set. Watch it at half speed the same day and write one sentence: what was right, what to fix.',
-    'Keep a training journal with your RPE, sleep, mood and joint feel. Patterns appear after a few months.',
-    'Study one source a month from the list above and test one idea from it in your own training.',
-    'Coach others: start with friends, then clients. Each new body teaches you something about progressions.',
-    'Earn a recognised qualification where you live (in France, a BPJEPS or a specialised CQP), so the expertise is official as well as real.',
-    'Share what you learn: posts, videos and programs. Teaching forces clarity.'] ] ] },
-
-{ id: 'app', h: 'Using this app with the roadmap', blocks: [
-  ['ul', [
-    'Set your level in each skill and lift on the Levels tab. The milestone ladder above maps onto levels 2 to 5.',
-    'Pick 2 to 4 items per session on the Today tab; the app orders them so skill comes first and strength after.',
-    'Rate each item at the end. When a level keeps feeling easy, take its test and move up.',
-    'Use the Prehab tab two or three times a week for wrists, elbows and shoulders: it is part of the roadmap, not an extra.'] ] ] }
-];
-
 /* Sources: authors and their works only. */
 const SOURCES = [
   ['Paul Twyman', ''], ['Yuval Ayalon', ''], ['Sondre Berg', ''],
@@ -1520,7 +1375,7 @@ const UI = {
   deload: 'Deload week', deload_p: '(about 40% fewer sets)', beeps: 'Timer beeps', on: 'On', off: 'Off',
   how_h: 'How it works', how1: 'Choose a training style: bodyweight skills, weight training, or both. Choose your equipment once.', how2: 'Set your level in each skill and lift on the Levels tab. Five levels each, with a clear starting line and a test to move up.',
   how3: 'Pick today’s items and how long you have. The session takes the main work for your level, then fills the remaining time with strength support and mobility.', how4: 'Rate each item at the end: Easy, Right or Hard. Easy adds a little next time, Hard takes a little off. When a level keeps feeling easy, the app tells you to take the test.',
-  how5: 'Use the Prehab tab a few times a week, and read the Roadmap for the long-term plan.',
+  how5: 'Use the Prehab tab a few times a week, and the Nutrition tab to fuel your goal.',
   rules_h: 'Rules that make the sessions work', r1: 'Skill before strength, straight arms before bent arms, heavy before light.', r2: 'Stop 1 to 2 seconds or reps before failure on skill work and heavy sets. Quality is what transfers.',
   r3: 'Balance can be trained most days. Strength skills and heavy lifts need about 48 hours between hard sessions for the same pattern.', r4: '2 to 4 items per session. Pair a push with a pull when you can.',
   r5: 'Add seconds before lever length, and reps before weight. Hold the current level cleanly for the test before moving on.', r6: 'Every fourth or fifth week, deload: turn on Deload week and the joints catch up.',
@@ -1528,7 +1383,7 @@ const UI = {
   bk_h: 'Backup', bk_local: 'Your progress is saved on this device.', bk_nosave: 'This device is not letting the app save. Copy a backup before you close it.', bk_p: 'Copy your data as text to keep a backup or move it to another device, then paste it below to restore.',
   bk_show: 'Show backup text', bk_copy: 'Copy backup', bk_text: 'Backup text', bk_ph: 'Paste a backup here to restore', bk_restore: 'Restore from this text', bk_reset: 'Erase everything',
   bk_copied: 'Backup copied', bk_sel: 'Select the text and copy it', bk_done: 'Backup restored', bk_bad: 'That text is not a Fitness Mastery backup',
-  src_h: 'Sources and credits', src_p: 'The levels, sessions and roadmap are original. They were shaped by the coaches, authors and researchers below.',
+  src_h: 'Sources and credits', src_p: 'The levels, sessions and nutrition plans are original. They were shaped by the coaches, authors and researchers below.',
   src_ai: 'Fitness Mastery was created with the help of AI. It is independent and not affiliated with or endorsed by anyone named here. For education only, not medical advice. Train within your limits and see a professional for pain or injury.',
   sugg_ok: 'Picked what you have left longest', sugg_none: 'Nothing to suggest yet', flipped: 'Switched to session {v}',
   tap_rebuild: 'Tap again to go back and rebuild', tap_discard: 'Tap again to discard this session', tap_del: 'Tap again to delete this entry', tap_restore: 'Tap again to replace your data with this backup', tap_reset: 'Tap again to erase all levels and history',
@@ -1576,7 +1431,7 @@ const visible = it => S.mode === 'both' || (S.mode === 'bw' ? it.kind === 'bw' :
 
 function merge(o) { const d = DEF(); if (!o || typeof o !== 'object') return d; const r = Object.assign(d, o);
   r.eq = Object.assign(eqFrom([]), o.eq || {}); ['lv', 'tune', 'best', 'last', 'open', 'varOv'].forEach(k => r[k] = o[k] || {}); r.log = Array.isArray(o.log) ? o.log : [];
-  r.sel = (o.sel || []).filter(id => byId[id]); r.care = Object.assign(DEF().care, o.care || {}); r.care.st = r.care.st || {}; r.care.areas = (r.care.areas || []).filter(id => careById[id]); r.nut = Object.assign(DEF().nut, o.nut || {}); r.nut.chk = r.nut.chk || {}; return r; }
+  r.sel = (o.sel || []).filter(id => byId[id]); r.care = Object.assign(DEF().care, o.care || {}); r.care.st = r.care.st || {}; r.care.areas = (r.care.areas || []).filter(id => careById[id]); if (r.tab === 'road') r.tab = 'today'; r.nut = Object.assign(DEF().nut, o.nut || {}); r.nut.chk = r.nut.chk || {}; return r; }
 function loadLocal() { try { const t0 = localStorage.getItem(KEY); if (t0) S = merge(JSON.parse(t0)); S.flash = null; } catch (e) { memOnly = true; } }
 function save() { if (S.log.length > 500) S.log = S.log.slice(-500); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { memOnly = true; } }
 function pickLang() { if (S.lang) return S.lang; const n = (navigator.language || 'en').toLowerCase(); return n.startsWith('fr') ? 'fr' : n.startsWith('zh') ? 'zh' : 'en'; }
@@ -1720,8 +1575,8 @@ function paintTimer() { const el = $('#dock'); if (!T) { el.className = 'dock'; 
 
 /* ───────── render ───────── */
 function render() { document.documentElement.lang = LG === 'zh' ? 'zh-CN' : LG; const tb = S.tab;
-  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tb); const fu = t('tab_' + b.dataset.tab), sh = LG === 'fr' && { today: 'Auj.', care: 'Prév.', road: 'Route' }[b.dataset.tab]; b.textContent = sh || fu; b.setAttribute('aria-label', fu); });
-  $('#view').innerHTML = tb === 'today' ? vToday() : tb === 'levels' ? vLevels() : tb === 'care' ? vCare() : tb === 'road' ? vRoad() : tb === 'log' ? vLog() : tb === 'nut' ? vNut() : vSet(); }
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === tb); const fu = t('tab_' + b.dataset.tab), sh = LG === 'fr' && { today: 'Auj.', care: 'Prév.' }[b.dataset.tab]; b.textContent = sh || fu; b.setAttribute('aria-label', fu); });
+  $('#view').innerHTML = tb === 'today' ? vToday() : tb === 'levels' ? vLevels() : tb === 'care' ? vCare() : tb === 'log' ? vLog() : tb === 'nut' ? vNut() : vSet(); }
 function head(sub) { const d = new Date(); return '<div class="top"><div class="brand"><small>' + esc(sub) + '</small>' + t('brand1') + '<br>' + t('brand2') + '</div><div class="hr"><div class="date">' + esc(d.toLocaleDateString(LOCALE[LG], { weekday: 'long' })) + '<br>' + esc(d.toLocaleDateString(LOCALE[LG], { day: 'numeric', month: 'short' })) + '</div><button class="gear' + (S.tab === 'set' ? ' on' : '') + '" data-act="go" data-tab="set" aria-label="' + esc(t('tab_set')) + '">⚙</button></div></div>'; }
 const seg = (act, cur, opts) => '<div class="seg" role="radiogroup">' + opts.map(o => '<button class="' + (cur === o[0] ? 'on' : '') + '" data-act="' + act + '" data-v="' + o[0] + '" role="radio" aria-checked="' + (cur === o[0]) + '">' + esc(o[1]) + '</button>').join('') + '</div>';
 const modeOpts = () => [['bw', t('m_bw')], ['wt', t('m_wt')], ['both', t('m_both')]];
@@ -1837,20 +1692,6 @@ function vCare() { const C = S.care, rehab = C.mode === 'rehab', sug = careSugge
   h += '<div class="sec"><button class="btn pri big" data-act="c-start"' + (n ? '' : ' disabled') + '>' + t(rehab ? 'c_start_r' : 'c_start_p') + (n ? ' · ~' + t('u_min', { n: careMin() }) : '') + '</button>' + (n >= 3 && C.min <= 10 ? '<p class="mut small" style="margin-top:8px">' + t('c_three') + '</p>' : '') + (S.cur && n ? '<button class="btn" style="width:100%;margin-top:8px" data-act="c-add">' + t('c_add') + '</button>' : '') + '</div>';
   h += '<div class="sec"><details class="fold"><summary>' + t('c_rules') + '</summary><div class="in prose"><ul><li>' + t('c_r1') + '</li><li>' + t('c_r2') + '</li><li>' + t('c_r3') + '</li><li>' + t('c_r4') + '</li><li>' + t('c_r5') + '</li></ul><p class="mut small">' + t('c_gen') + '</p></div></details></div>';
   return h; }
-
-/* ───────── roadmap ───────── */
-function blockHtml(b) { const k = b[0];
-  if (k === 'p') return '<p>' + md(tr(b[1])) + '</p>';
-  if (k === 'h3') return '<h3 class="rh3">' + esc(tr(b[1])) + '</h3>';
-  if (k === 'ul' || k === 'ol') return '<' + k + '>' + b[1].map(x => '<li>' + md(tr(x)) + '</li>').join('') + '</' + k + '>';
-  if (k === 'table') return '<div class="tw"><table><thead><tr>' + b[1].map(x => '<th>' + esc(tr(x)) + '</th>').join('') + '</tr></thead><tbody>' + b[2].map(r => '<tr>' + r.map((c, i) => i ? '<td>' + esc(tr(c)) + '</td>' : '<th scope="row">' + esc(tr(c)) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
-  if (k === 'method') return '<div class="method"><div class="mh"><b>' + esc(tr(b[1])) + '</b><span class="ev ' + (b[3] === 'Research' ? 'r' : 'c') + '">' + esc(tr(b[3])) + '</span></div><p>' + esc(tr(b[2])) + '</p></div>';
-  return ''; }
-function vRoad() { let h = head(t('sub_road'));
-  h += '<div class="sec"><div class="sec-h"><h2>' + t('rm_h') + '</h2></div></div><div class="sec list">';
-  ROADMAP.forEach((s, i) => { const open = S.open['r-' + s.id] !== undefined ? S.open['r-' + s.id] : false;
-    h += '<details class="fold rm"' + (open ? ' open' : '') + ' data-rid="' + s.id + '"><summary><span class="num rn">' + String(i + 1).padStart(2, '0') + '</span>' + esc(tr(s.h)) + '</summary><div class="in prose">' + s.blocks.map(blockHtml).join('') + '</div></details>'; });
-  return h + '</div>'; }
 
 /* ───────── log ───────── */
 function vLog() { const td = today(), days = new Set(S.log.map(l => l.d)); let streak = 0; for (let i = 0; i < 500; i++) { const d = new Date(); d.setDate(d.getDate() - i); if (days.has(ymd(d))) streak++; else if (i > 0) break; }
@@ -1974,6 +1815,7 @@ document.addEventListener('change', e => { const el = e.target; if (el.dataset &
 document.addEventListener('toggle', e => { const el = e.target; if (el.dataset && el.dataset.nid) { S.open[el.dataset.nid] = el.open; save(); } }, true);
 Object.assign(TR.fr,{"536624b7": "Nutrition", "619f0936": "Nutrition · jeûne · plan", "b5bdd13c": "Toi", "487d36f0": "Homme", "d8a26cb9": "Femme", "8ecbe13c": "Âge", "8f83a24e": "Poids (kg)", "0c2d9ce1": "Taille (cm)", "5df7c1af": "Jours d’entraînement par semaine", "969bb496": "Objectif", "257e1b1f": "Perdre du gras", "f2aa4046": "Prendre du muscle", "c5918207": "Recomposition", "7836b362": "Performance", "0a56e2a3": "Perds 0,5 à 1 % de ton poids par semaine en gardant ta force.", "51cdcf42": "Prends 0,25 à 0,5 % par semaine, surtout du muscle.", "4a4ab493": "Reste à peu près au même poids : perds du gras et construis du muscle lentement.", "e66ff1f8": "Alimente l’entraînement et les figures à poids stable.", "28ce686c": "Indique ton âge, ton poids et ta taille pour obtenir tes objectifs du jour.", "76e71598": "Objectifs du jour", "1896254d": "Jour d’entraînement", "5d794a2d": "Jour de repos", "707e83d6": "kcal", "42d8e900": "protéines", "79ecd67e": "glucides", "bef81d14": "lipides", "6826b200": "Eau : {x} L", "41005baf": "Moyenne de la semaine : {k} kcal", "8b496fc3": "Estimations (Mifflin–St Jeor). Ta balance a le dernier mot : ajuste avec le plan ci-dessous. Beaucoup de gras en trop ? Utilise ton poids cible.", "c5dcaaee": "Jeûne intermittent", "0dc6b4aa": "Désactivé", "eb6539cd": "suggéré pour ton objectif", "c9dce2b7": "La fenêtre alimentaire commence à", "a489c1e9": "Jeûne en cours", "efe3ad1f": "Fenêtre alimentaire ouverte", "5a8cdf40": "Ouvre à {x} · dans {y}", "e34f4862": "Ferme à {x} · dans {y}", "dc25392a": "Repas {n}", "374a07f0": "{g} g de protéines", "59f48e05": "Répartis tes protéines sur 3 à 5 repas, environ {g} g chacun.", "b7f33351": "Romps le jeûne avec un repas riche en protéines. Eau, café noir et thé nature sont permis pendant le jeûne.", "e940aea9": "Entraîne-toi pendant ta fenêtre alimentaire, ou mange dans les 2 heures après l’entraînement.", "73254768": "Les longs jeûnes rendent le surplus difficile à manger. Pour le muscle, 12:12 ou 14:10 fonctionnent mieux.", "51f63aeb": "Évite le jeûne si tu as moins de 18 ans, si tu es enceinte ou allaites, si tu es diabétique ou prends un traitement pour la glycémie, ou en cas d’antécédents de troubles alimentaires. Un doute ? Demande d’abord à ton médecin.", "e7c0775e": "Aujourd’hui", "d9026e2d": "{a}/{b} faits", "2cd32e2c": "Objectif de protéines atteint", "749e7e2c": "5 fruits et légumes", "93b70899": "Objectif d’eau", "89437643": "Fenêtre alimentaire respectée", "6003a597": "7 à 9 heures de sommeil", "af5c05e1": "Le plan : {x}", "7d3b0928": "Aide-mémoire protéines", "bd7cbfe9": "Aliment", "fad0ab0d": "Conseils généraux, pas un avis médical.", "a590ab57": "Mange environ {k} kcal par jour et {p} g de protéines. Les protéines d’abord à chaque repas.", "fdea0ff8": "Pèse-toi chaque matin et compare les moyennes hebdomadaires. Vise une perte de 0,5 à 1 % par semaine.", "d35405fe": "Rien ne bouge après 2 semaines ? Retire 150 kcal, surtout en lipides ou glucides. Tu perds plus de 1 % par semaine ? Ajoute 150.", "0a4c0aec": "Continue à t’entraîner lourd : c’est ce qui dit au corps de garder son muscle.", "3907f7a1": "Remplis la moitié de ton assiette de légumes et marche plus de 8 000 pas par jour.", "18059877": "Toutes les 8 à 12 semaines, mange à maintenance pendant 1 à 2 semaines.", "42cedee8": "Mange environ {k} kcal par jour et {p} g de protéines, sur 3 à 5 repas.", "902a09cb": "Vise une prise de 0,25 à 0,5 % de ton poids par semaine. Compare les moyennes hebdomadaires.", "1f1a5153": "Pas de prise après 2 semaines ? Ajoute 150 kcal. Tu prends plus de 0,5 % par semaine ? Retire 100.", "afaab2ac": "Place la plupart de tes glucides dans les repas avant et après l’entraînement.", "66fb69ca": "Dors 7 à 9 heures : c’est là que tu construis.", "0f1af306": "Après 3 à 4 mois, passe 4 à 6 semaines à maintenance.", "40821921": "Mange environ {k} kcal par jour et {p} g de protéines. Reste régulier.", "e713d9ae": "Une fois par mois, vérifie ton tour de taille, tes photos et tes charges, pas seulement la balance.", "4ae0c1e9": "Progresse sur chaque mouvement et figure : la recomposition a besoin d’une raison de construire.", "471c498c": "Marche le mieux pour les débutants, la reprise de l’entraînement, ou un taux de gras plus élevé.", "d4907b2a": "Bloqué depuis 6 semaines ? Choisis une phase claire : perdre du gras ou prendre du muscle.", "2f1e71e0": "Mange environ {k} kcal par jour et {p} g de protéines, et garde un poids stable.", "ac862c7d": "Prends un repas avec glucides et protéines 1 à 3 heures avant l’entraînement.", "4dc230d3": "Remange dans les 2 heures après l’entraînement.", "696905c0": "Bois 500 ml d’eau dans les 2 heures avant l’entraînement, plus quand il fait chaud.", "be9de56f": "Ton poids varie de plus de 1 kg en un mois ? Ajuste de 150 kcal.", "7b9f505d": "Blanc de poulet, 100 g", "b6695418": "Thon en boîte, 100 g", "8266c8a7": "Saumon, 100 g", "70e08469": "Bœuf haché maigre, 100 g", "69287ea1": "3 gros œufs", "925e0784": "Yaourt grec ou skyr, 200 g", "ff4fc80a": "Cottage cheese, 200 g", "36b73092": "Tofu ferme, 150 g", "8e27990c": "Lentilles cuites, 200 g", "2c4f6d15": "Whey, dose de 30 g", "e2f1c72a": "Lait, 500 ml"});Object.assign(TR.zh,{"536624b7": "营养", "619f0936": "营养 · 断食 · 计划", "b5bdd13c": "你的数据", "487d36f0": "男", "d8a26cb9": "女", "8ecbe13c": "年龄", "8f83a24e": "体重（公斤）", "0c2d9ce1": "身高（厘米）", "5df7c1af": "每周训练天数", "969bb496": "目标", "257e1b1f": "减脂", "f2aa4046": "增肌", "c5918207": "体态重塑", "7836b362": "运动表现", "0a56e2a3": "每周减掉体重的 0.5–1%，同时保持力量。", "51cdcf42": "每周增重 0.25–0.5%，以肌肉为主。", "4a4ab493": "体重基本不变：慢慢减脂并增肌。", "e66ff1f8": "在体重稳定的情况下为训练和技巧练习提供能量。", "28ce686c": "输入年龄、体重和身高，获取每日目标。", "76e71598": "每日目标", "1896254d": "训练日", "5d794a2d": "休息日", "707e83d6": "千卡", "42d8e900": "蛋白质", "79ecd67e": "碳水", "bef81d14": "脂肪", "6826b200": "饮水：{x} 升", "41005baf": "每周平均：{k} 千卡", "8b496fc3": "估算值（Mifflin–St Jeor 公式）。以体重秤为准：按照下面的计划调整。体脂较高？请用目标体重计算。", "c5dcaaee": "间歇性断食", "0dc6b4aa": "关闭", "eb6539cd": "适合你目标的建议", "c9dce2b7": "进食窗口开始时间", "a489c1e9": "断食中", "efe3ad1f": "进食窗口已开启", "5a8cdf40": "{x} 开启 · 还有 {y}", "e34f4862": "{x} 关闭 · 还有 {y}", "dc25392a": "第 {n} 餐", "374a07f0": "{g} 克蛋白质", "59f48e05": "把蛋白质分配到 3–5 餐，每餐约 {g} 克。", "b7f33351": "用富含蛋白质的一餐结束断食。断食期间可以喝水、黑咖啡和清茶。", "e940aea9": "在进食窗口内训练，或在训练后 2 小时内进食。", "73254768": "长时间断食很难吃够热量盈余。增肌时 12:12 或 14:10 效果最好。", "51f63aeb": "未满 18 岁、怀孕或哺乳期、患有糖尿病或服用降糖药、有进食障碍史者，请不要断食。不确定？请先咨询医生。", "e7c0775e": "今天", "d9026e2d": "已完成 {a}/{b}", "2cd32e2c": "达到蛋白质目标", "749e7e2c": "5 份水果和蔬菜", "93b70899": "达到饮水目标", "89437643": "遵守进食窗口", "6003a597": "睡眠 7–9 小时", "af5c05e1": "计划：{x}", "7d3b0928": "蛋白质速查表", "bd7cbfe9": "食物", "fad0ab0d": "一般性建议，并非医疗建议。", "a590ab57": "每天约 {k} 千卡、{p} 克蛋白质。每餐先吃蛋白质。", "fdea0ff8": "每天早上称重，比较每周平均值。目标每周减 0.5–1%。", "d35405fe": "两周没有变化？减少 150 千卡，主要来自脂肪或碳水。每周减超过 1%？增加 150 千卡。", "0a4c0aec": "继续大重量训练：这会让身体保留肌肉。", "3907f7a1": "盘子的一半装蔬菜，每天走 8000 步以上。", "18059877": "每 8–12 周，按维持热量吃 1–2 周。", "42cedee8": "每天约 {k} 千卡、{p} 克蛋白质，分 3–5 餐。", "902a09cb": "目标每周增重体重的 0.25–0.5%。比较每周平均值。", "1f1a5153": "两周没有增重？增加 150 千卡。每周增重超过 0.5%？减少 100 千卡。", "afaab2ac": "把大部分碳水放在训练前后的餐中。", "66fb69ca": "睡 7–9 小时：肌肉在睡眠中生长。", "0f1af306": "3–4 个月后，按维持热量吃 4–6 周。", "40821921": "每天约 {k} 千卡、{p} 克蛋白质。保持稳定。", "e713d9ae": "每月检查一次腰围、照片和训练重量，不只看体重秤。", "4ae0c1e9": "每个动作和技巧都要进步：重塑需要增肌的理由。", "471c498c": "最适合新手、恢复训练的人或体脂较高的人。", "d4907b2a": "停滞 6 周？选择明确的阶段：减脂或增肌。", "2f1e71e0": "每天约 {k} 千卡、{p} 克蛋白质，保持体重稳定。", "ac862c7d": "训练前 1–3 小时吃一餐含碳水和蛋白质的饭。", "4dc230d3": "训练后 2 小时内再进食。", "696905c0": "训练前 2 小时内喝 500 毫升水，天热时多喝。", "be9de56f": "一个月体重变化超过 1 公斤？调整 150 千卡。", "7b9f505d": "鸡胸肉，100 克", "b6695418": "金枪鱼罐头，100 克", "8266c8a7": "三文鱼，100 克", "70e08469": "瘦牛肉末，100 克", "69287ea1": "3 个大鸡蛋", "925e0784": "希腊酸奶或冰岛酸奶，200 克", "ff4fc80a": "茅屋奶酪，200 克", "36b73092": "老豆腐，150 克", "8e27990c": "熟扁豆，200 克", "2c4f6d15": "乳清蛋白，30 克一勺", "e2f1c72a": "牛奶，500 毫升"});
 
+Object.assign(TR.fr,{"4bd80380": "Utilise l’onglet Prévention quelques fois par semaine, et l’onglet Nutrition pour soutenir ton objectif.", "46e13337": "Les niveaux, les séances et les plans de nutrition sont originaux. Ils ont été inspirés par les coachs, auteurs et chercheurs ci-dessous."});Object.assign(TR.zh,{"4bd80380": "每周使用几次“预防”页，并用“营养”页支持你的目标。", "46e13337": "等级、训练和营养计划均为原创，受到以下教练、作者和研究者的启发。"});
 /* ───────── settings & guide ───────── */
 function vSet() { let h = head(t('sub_set'));
   h += '<div class="sec"><div class="sec-h"><h2>' + t('lbl_lang') + '</h2></div><div class="row">' + LANGS.map(l => '<button class="chip' + (LG === l[0] ? ' on' : '') + '" data-act="lang" data-v="' + l[0] + '">' + l[1] + '</button>').join('') + '</div></div>';
@@ -2067,7 +1909,6 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
     default: return; }
   save(); render(); });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.actIn === 'res') { const k = el.dataset.k.split('-').map(Number), it = itemAt(k[0], k[1]); if (it) { it.res = el.value.trim(); save(); } } });
-document.addEventListener('toggle', e => { const el = e.target; if (el.dataset && el.dataset.rid) { S.open['r-' + el.dataset.rid] = el.open; save(); } }, true);
 
 loadLocal(); LG = pickLang(); render();
 if (location.protocol === 'https:' && 'serviceWorker' in navigator && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
